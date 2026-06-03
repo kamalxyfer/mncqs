@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Clarivate Prep — Kamal</title>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --navy: #1a2744;
+  --blue: #2457a4;
+  --blue-light: #3a6bc4;
+  --accent: #e8a020;
+  --green: #1a7a42;
+  --red: #c0392b;
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --border: #d0d9eb;
+  --text: #1e1e2e;
+  --muted: #6b7a99;
+  --tag-bg: #e8eef8;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--navy);
+  color: #fff;
+  padding: 20px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 3px solid var(--accent);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.header-left { display: flex; align-items: center; gap: 14px; }
+.header-icon { font-size: 32px; }
+.header-title { font-family: 'Merriweather', serif; font-size: 18px; }
+.header-sub { font-size: 12px; color: #9ab0d8; margin-top: 2px; }
+.header-badge {
+  background: var(--accent);
+  color: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ── CONTROLS ── */
+.controls {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 14px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ctrl-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.ctrl-btn {
+  border: 1.5px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  padding: 7px 16px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  transition: all .18s;
+}
+.ctrl-btn:hover { border-color: var(--blue); color: var(--blue); background: #eef3fb; }
+.ctrl-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+.count-input {
+  width: 64px;
+  border: 1.5px solid var(--border);
+  border-radius: 5px;
+  padding: 7px 10px;
+  font-size: 13px;
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--text);
+}
+.count-input:focus { outline: none; border-color: var(--blue); }
+
+.load-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 8px 22px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  transition: background .18s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.load-btn:hover { background: var(--navy); }
+.load-btn:disabled { background: #aaa; cursor: default; }
+
+/* ── SCOREBOARD ── */
+.scoreboard {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 16px 28px;
+  background: var(--navy);
+  color: #fff;
+}
+.score-box { text-align: center; }
+.score-box .num { font-size: 24px; font-family: 'Merriweather', serif; font-weight: 700; }
+.score-box .lbl { font-size: 11px; color: #9ab0d8; text-transform: uppercase; letter-spacing: .4px; }
+.score-box.c .num { color: #4de68a; }
+.score-box.w .num { color: #ff7070; }
+.score-divider { width: 1px; background: rgba(255,255,255,.1); margin: 0 4px; }
+.progress-wrap { flex: 1; min-width: 160px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.progress-bar { height: 8px; background: rgba(255,255,255,.15); border-radius: 4px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width .4s ease; }
+.progress-text { font-size: 12px; color: #9ab0d8; }
+
+/* ── MAIN ── */
+.main { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
+
+/* ── QUIZ CARD ── */
+.quiz-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05);
+  overflow: hidden;
+  animation: slideIn .3s ease;
+}
+@keyframes slideIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.card-header {
+  padding: 10px 16px;
+  background: var(--navy);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+}
+.card-tag {
+  background: var(--accent);
+  color: var(--navy);
+  padding: 2px 9px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.card-body { padding: 18px 18px 16px; }
+.q-text { font-size: 15px; font-weight: 600; line-height: 1.55; margin-bottom: 16px; }
+
+/* ── OPTIONS ── */
+.options { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .18s;
+  font-size: 14px;
+  line-height: 1.4;
+  user-select: none;
+}
+.option:hover { border-color: var(--blue); background: #eef3fb; }
+.option.selected { border-color: var(--blue); background: #dde8f8; }
+.option.correct { border-color: var(--green); background: #e6f5ec; color: var(--green); font-weight: 600; pointer-events: none; }
+.option.wrong   { border-color: var(--red); background: #fdecea; color: var(--red); pointer-events: none; }
+.option.disabled { pointer-events: none; opacity: .6; }
+.opt-letter {
+  min-width: 26px; height: 26px;
+  background: var(--tag-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  color: var(--navy); flex-shrink: 0;
+}
+.option.correct .opt-letter { background: var(--green); color: #fff; }
+.option.wrong   .opt-letter { background: var(--red); color: #fff; }
+
+/* ── CHECK BTN ── */
+.check-btn {
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  padding: 9px 22px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Source Sans 3', sans-serif;
+  cursor: pointer;
+  transition: background .18s;
+}
+.check-btn:hover { background: var(--navy); }
+.check-btn:disabled { background: #aaa; cursor: default; }
+
+/* ── EXPLANATION ── */
+.explanation {
+  display: none;
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: #f0f6ff;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 6px 6px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #2a3650;
+}
+.explanation.show { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.explanation .exp-title { font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+
+/* ── LOADER ── */
+.loader {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.spinner {
+  width: 40px; height: 40px;
+  border: 4px solid var(--border);
+  border-top-color: var(--blue);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── EMPTY / ERROR ── */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+/* ── RESULT BANNER ── */
+.result-banner {
+  background: var(--navy);
+  color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 24px;
+  animation: slideIn .4s ease;
+}
+.result-banner .big { font-size: 42px; font-family: 'Merriweather', serif; font-weight: 700; margin-bottom: 6px; }
+.result-banner .msg { font-size: 15px; color: #9ab0d8; }
+.result-banner .retry-btn {
+  margin-top: 16px;
+  background: var(--accent);
+  color: var(--navy);
+  border: none;
+  padding: 10px 28px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity .18s;
+}
+.result-banner .retry-btn:hover { opacity: .85; }
+
+/* ── API NOTE ── */
+.api-note {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.api-note code {
+  background: #eef3fb;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+footer {
+  text-align: center;
+  padding: 18px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="header-icon">📋</div>
+    <div>
+      <div class="header-title">Clarivate Assessment Prep</div>
+      <div class="header-sub">IP Renewals Associate · Questions rotate on every load</div>
+    </div>
+  </div>
+  <div class="header-badge">Kamal 💪</div>
+</header>
+
+<!-- Controls -->
+<div class="controls">
+  <div class="ctrl-group">
+    <span class="ctrl-label">Section</span>
+    <button class="ctrl-btn active" data-section="all" onclick="setSection('all', this)">All Mixed</button>
+    <button class="ctrl-btn" data-section="aptitude" onclick="setSection('aptitude', this)">🧠 Aptitude</button>
+    <button class="ctrl-btn" data-section="english" onclick="setSection('english', this)">📝 English</button>
+  </div>
+  <div class="ctrl-group">
+    <span class="ctrl-label">Questions</span>
+    <input class="count-input" type="number" id="countInput" value="10" min="1" max="30"/>
+  </div>
+  <button class="load-btn" id="loadBtn" onclick="loadQuestions()">
+    🔄 Load New Questions
+  </button>
+</div>
+
+<!-- Scoreboard -->
+<div class="scoreboard">
+  <div class="score-box">
+    <div class="num" id="sc-total">—</div>
+    <div class="lbl">Total</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="score-box c">
+    <div class="num" id="sc-correct">0</div>
+    <div class="lbl">Correct</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="score-box w">
+    <div class="num" id="sc-wrong">0</div>
+    <div class="lbl">Wrong</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="score-box">
+    <div class="num" id="sc-skipped">0</div>
+    <div class="lbl">Pending</div>
+  </div>
+  <div class="score-divider"></div>
+  <div class="progress-wrap">
+    <div class="progress-text" id="sc-pct">0% complete</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="sc-fill" style="width:0%"></div>
+    </div>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="empty-state">
+    <div class="empty-icon">🎯</div>
+    <div>Click <strong>Load New Questions</strong> to start!</div>
+  </div>
+</div>
+
+<footer>
+  Prepared for Kamal — Clarivate IP Renewals Associate · Questions rotate every load 🔄
+</footer>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// CONFIG — change this to your server URL when deployed
+// ─────────────────────────────────────────────────────────────────────────────
+const API_BASE = 'http://localhost:3000';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// STATE
+// ─────────────────────────────────────────────────────────────────────────────
+let state = {
+  section: 'all',
+  questions: [],
+  answered: {},   // { qIndex: { selected, correct } }
+  score: { correct: 0, wrong: 0 }
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SECTION TOGGLE
+// ─────────────────────────────────────────────────────────────────────────────
+function setSection(sec, btn) {
+  state.section = sec;
+  document.querySelectorAll('.ctrl-btn[data-section]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LOAD QUESTIONS FROM SERVER
+// ─────────────────────────────────────────────────────────────────────────────
+async function loadQuestions() {
+  const count = parseInt(document.getElementById('countInput').value) || 10;
+  const btn = document.getElementById('loadBtn');
+  const main = document.getElementById('main');
+
+  btn.disabled = true;
+  btn.textContent = 'Loading...';
+  main.innerHTML = `<div class="loader"><div class="spinner"></div>Fetching fresh questions…</div>`;
+
+  // Reset state
+  state.questions = [];
+  state.answered = {};
+  state.score = { correct: 0, wrong: 0 };
+  updateScoreboard();
+
+  try {
+    const url = `${API_BASE}/api/questions?section=${state.section}&count=${count}&shuffle=true`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Server error: ${res.status}`);
+    const data = await res.json();
+    state.questions = data.questions || [];
+    renderQuestions();
+  } catch (err) {
+    // ── FALLBACK: use embedded questions if server not running ──
+    console.warn('Server not reachable, using embedded fallback questions.', err.message);
+    state.questions = getFallbackQuestions(state.section, count);
+    renderQuestions(true);
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = '🔄 Load New Questions';
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RENDER
+// ─────────────────────────────────────────────────────────────────────────────
+function renderQuestions(isFallback = false) {
+  const main = document.getElementById('main');
+  const qs = state.questions;
+
+  document.getElementById('sc-total').textContent = qs.length;
+  updateScoreboard();
+
+  if (qs.length === 0) {
+    main.innerHTML = `<div class="empty-state"><div class="empty-icon">📭</div><div>No questions found.</div></div>`;
+    return;
+  }
+
+  let html = '';
+
+  if (isFallback) {
+    html += `<div class="api-note">⚠️ Server not running — showing built-in questions. Start the server with <code>node server.js</code> for full rotation.</div>`;
+  }
+
+  qs.forEach((q, idx) => {
+    const letters = ['A','B','C','D'];
+    const opts = q.options.map((opt, i) => `
+      <div class="option" id="opt-${idx}-${i}" onclick="selectOpt(${idx},${i})">
+        <span class="opt-letter">${letters[i]}</span>
+        <span>${escHtml(opt)}</span>
+      </div>`).join('');
+
+    html += `
+    <div class="quiz-card" id="qcard-${idx}">
+      <div class="card-header">
+        <span>Q${idx + 1} of ${qs.length}</span>
+        <span class="card-tag">${escHtml(q.tag || 'General')}</span>
+      </div>
+      <div class="card-body">
+        <div class="q-text">${escHtml(q.question)}</div>
+        <div class="options">${opts}</div>
+        <button class="check-btn" id="btn-${idx}" onclick="checkAnswer(${idx})">Check Answer</button>
+        <div class="explanation" id="exp-${idx}">
+          <div class="exp-title" id="exp-title-${idx}"></div>
+          <div id="exp-body-${idx}"></div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  main.innerHTML = html;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SELECT OPTION
+// ─────────────────────────────────────────────────────────────────────────────
+function selectOpt(qIdx, optIdx) {
+  if (state.answered[qIdx] !== undefined) return;
+  // Remove previous selection in this question
+  state.questions[qIdx].options.forEach((_, i) => {
+    document.getElementById(`opt-${qIdx}-${i}`)?.classList.remove('selected');
+  });
+  document.getElementById(`opt-${qIdx}-${optIdx}`)?.classList.add('selected');
+  state.answered[qIdx] = { selected: optIdx, checked: false };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// CHECK ANSWER
+// ─────────────────────────────────────────────────────────────────────────────
+function checkAnswer(qIdx) {
+  const entry = state.answered[qIdx];
+  if (!entry || entry.checked) return;
+  if (entry.selected === undefined) { alert('Please select an option first!'); return; }
+
+  const q = state.questions[qIdx];
+  const correct = q.answer;
+  const selected = entry.selected;
+  const letters = ['A','B','C','D'];
+
+  // Mark correct
+  document.getElementById(`opt-${qIdx}-${correct}`)?.classList.add('correct');
+  // Disable all options
+  q.options.forEach((_, i) => {
+    const el = document.getElementById(`opt-${qIdx}-${i}`);
+    if (el && i !== correct) {
+      el.classList.remove('selected');
+      if (i === selected && selected !== correct) el.classList.add('wrong');
+      else el.classList.add('disabled');
+    }
+  });
+
+  // Update score
+  if (selected === correct) {
+    state.score.correct++;
+  } else {
+    state.score.wrong++;
+  }
+  entry.checked = true;
+
+  // Show explanation
+  const expEl = document.getElementById(`exp-${qIdx}`);
+  const titleEl = document.getElementById(`exp-title-${qIdx}`);
+  const bodyEl = document.getElementById(`exp-body-${qIdx}`);
+  titleEl.textContent = selected === correct ? `✅ Correct! Answer: ${letters[correct]}` : `❌ Wrong. Correct Answer: ${letters[correct]}`;
+  titleEl.style.color = selected === correct ? 'var(--green)' : 'var(--red)';
+  bodyEl.textContent = q.explanation || '';
+  expEl.classList.add('show');
+
+  // Disable check button
+  const btn = document.getElementById(`btn-${qIdx}`);
+  if (btn) btn.disabled = true;
+
+  updateScoreboard();
+  checkAllDone();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SCOREBOARD
+// ─────────────────────────────────────────────────────────────────────────────
+function updateScoreboard() {
+  const total = state.questions.length;
+  const correct = state.score.correct;
+  const wrong = state.score.wrong;
+  const done = Object.values(state.answered).filter(a => a.checked).length;
+  const pending = total - done;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  document.getElementById('sc-total').textContent = total || '—';
+  document.getElementById('sc-correct').textContent = correct;
+  document.getElementById('sc-wrong').textContent = wrong;
+  document.getElementById('sc-skipped').textContent = pending;
+  document.getElementById('sc-pct').textContent = `${pct}% complete`;
+  document.getElementById('sc-fill').style.width = pct + '%';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// ALL DONE — show result banner
+// ─────────────────────────────────────────────────────────────────────────────
+function checkAllDone() {
+  const total = state.questions.length;
+  const done = Object.values(state.answered).filter(a => a.checked).length;
+  if (done < total) return;
+
+  const pct = Math.round((state.score.correct / total) * 100);
+  let emoji = '😊', msg = 'Good effort!';
+  if (pct >= 90) { emoji = '🏆'; msg = 'Excellent! You are ready for the assessment!'; }
+  else if (pct >= 70) { emoji = '🎉'; msg = 'Great job! A little more practice and you\'re set!'; }
+  else if (pct >= 50) { emoji = '📚'; msg = 'Keep practicing — review the explanations above.'; }
+  else { emoji = '💪'; msg = 'Don\'t worry — go through the explanations and try again!'; }
+
+  const banner = document.createElement('div');
+  banner.className = 'result-banner';
+  banner.innerHTML = `
+    <div class="big">${emoji} ${pct}%</div>
+    <div class="msg">${state.score.correct} / ${total} correct — ${msg}</div>
+    <button class="retry-btn" onclick="loadQuestions()">🔄 Try New Questions</button>
+  `;
+  const main = document.getElementById('main');
+  main.insertBefore(banner, main.firstChild);
+  banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// FALLBACK QUESTIONS (embedded, in case server is offline)
+// ─────────────────────────────────────────────────────────────────────────────
+function getFallbackQuestions(section, count) {
+  const apt = [
+    { id:1, question:"Find the missing: 2, 6, 12, 20, 30, ?", options:["40","42","44","36"], answer:1, explanation:"Differences increase by 2 each time: 4,6,8,10,12. 30+12=42.", tag:"Series" },
+    { id:2, question:"20% of ₹25,000 is added. New amount?", options:["₹28,000","₹30,000","₹29,500","₹27,500"], answer:1, explanation:"20% of 25000=5000. 25000+5000=₹30,000.", tag:"Percentage" },
+    { id:3, question:"A:B=3:4, B:C=2:5. Find A:C.", options:["3:10","6:20","3:5","6:10"], answer:0, explanation:"Make B common: A:B:C = 6:8:20. So A:C = 3:10.", tag:"Ratio" },
+    { id:4, question:"A finishes in 10 days, B in 15. Together?", options:["5 days","6 days","7 days","8 days"], answer:1, explanation:"1/10+1/15=5/30=1/6. Together = 6 days.", tag:"Time & Work" },
+    { id:5, question:"Odd one out: Patent, Trademark, Copyright, Invoice", options:["Patent","Trademark","Copyright","Invoice"], answer:3, explanation:"Invoice is not IP. Patent/TM/Copyright are IP types.", tag:"IP Knowledge" }
+  ];
+  const eng = [
+    { id:1, question:"Correct sentence?", options:["She don't know","She doesn't knows","She doesn't know","She not know"], answer:2, explanation:"He/She/It → doesn't + base verb. 'She doesn't know' ✓", tag:"Grammar" },
+    { id:2, question:"Synonym of EXPEDITE:", options:["Delay","Accelerate","Examine","Reject"], answer:1, explanation:"Expedite = to speed up a process.", tag:"Vocabulary" },
+    { id:3, question:"Fee must be paid __ the deadline.", options:["after","before","since","until"], answer:1, explanation:"To avoid lapsing, pay BEFORE the deadline.", tag:"Fill Blank" },
+    { id:4, question:"Most professional email opening?", options:["Hey, about my patent...","Dear Sir/Madam, I am writing to enquire about Patent No. XYZ.","Hi, check my patent?","To Whom, I need info."], answer:1, explanation:"Formal greeting + clear purpose + reference number ✓", tag:"Email" },
+    { id:5, question:"Correct: 'Please insure deadlines are meeting on time.'", options:["insure...are met","ensure...are met","ensure...are meeting","insure...were met"], answer:1, explanation:"insure→ensure (make certain). are meeting→are met (passive).", tag:"Correction" }
+  ];
+
+  let pool = [];
+  if (section === 'aptitude') pool = apt;
+  else if (section === 'english') pool = eng;
+  else pool = shuffle([...apt, ...eng]);
+
+  return shuffle(pool).slice(0, Math.min(count, pool.length));
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;');
+}
+</script>
+</body>
+</html>

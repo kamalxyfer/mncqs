@@ -1,0 +1,246 @@
+{
+  "aptitude": [
+    {
+      "id": 1,
+      "question": "Find the missing number: 2, 6, 12, 20, 30, ?",
+      "options": ["40", "42", "44", "36"],
+      "answer": 1,
+      "explanation": "Differences are 4, 6, 8, 10 — increasing by 2 each time. Next difference = 12. So 30 + 12 = 42.",
+      "tag": "Number Series"
+    },
+    {
+      "id": 2,
+      "question": "A salary of ₹25,000 is increased by 20%. What is the new salary?",
+      "options": ["₹28,000", "₹30,000", "₹29,500", "₹27,500"],
+      "answer": 1,
+      "explanation": "20% of 25,000 = 5,000. New salary = 25,000 + 5,000 = ₹30,000. Formula: New = Original × (1 + %/100)",
+      "tag": "Percentage"
+    },
+    {
+      "id": 3,
+      "question": "All roses are flowers. Some flowers fade quickly. Which conclusion is definitely true?",
+      "options": ["All roses fade quickly", "Some roses fade quickly", "All flowers are roses", "None of the above is definitely true"],
+      "answer": 3,
+      "explanation": "We know 'some flowers fade' but we don't know which flowers. Roses may or may not be among them. So nothing is 100% certain.",
+      "tag": "Syllogism"
+    },
+    {
+      "id": 4,
+      "question": "If A:B = 3:4 and B:C = 2:5, find A:C.",
+      "options": ["3:10", "6:20", "3:5", "6:10"],
+      "answer": 0,
+      "explanation": "A:B = 3:4 → ×2 = 6:8. B:C = 2:5 → ×4 = 8:20. So A:B:C = 6:8:20. A:C = 6:20 = 3:10.",
+      "tag": "Ratio"
+    },
+    {
+      "id": 5,
+      "question": "A can complete a task in 10 days, B in 15 days. How many days to finish together?",
+      "options": ["5 days", "6 days", "7 days", "8 days"],
+      "answer": 1,
+      "explanation": "A's 1-day work = 1/10. B's = 1/15. Together = 1/10 + 1/15 = 3/30 + 2/30 = 5/30 = 1/6. They finish in 6 days.",
+      "tag": "Time & Work"
+    },
+    {
+      "id": 6,
+      "question": "Which is the odd one out? Patent, Trademark, Copyright, Invoice",
+      "options": ["Patent", "Trademark", "Copyright", "Invoice"],
+      "answer": 3,
+      "explanation": "Patent, Trademark, Copyright are all types of Intellectual Property (IP). Invoice is a billing document — unrelated to IP.",
+      "tag": "Odd One Out"
+    },
+    {
+      "id": 7,
+      "question": "Patent A was filed on 01/Jan/2015 with a 20-year term. When does it expire?",
+      "options": ["2030", "2034", "2035", "2040"],
+      "answer": 2,
+      "explanation": "Patents last 20 years from the filing date. 2015 + 20 = 2035. Always count from filing date.",
+      "tag": "IP Knowledge"
+    },
+    {
+      "id": 8,
+      "question": "Doctor : Hospital :: Lawyer : ?",
+      "options": ["Police Station", "Court", "School", "Bank"],
+      "answer": 1,
+      "explanation": "Relationship = person works in a place. Doctor works in Hospital. Lawyer works in Court.",
+      "tag": "Analogy"
+    },
+    {
+      "id": 9,
+      "question": "Find the next term: 1, 4, 9, 16, 25, ?",
+      "options": ["30", "36", "49", "32"],
+      "answer": 1,
+      "explanation": "These are perfect squares: 1², 2², 3², 4², 5². Next = 6² = 36.",
+      "tag": "Number Series"
+    },
+    {
+      "id": 10,
+      "question": "If APPLE = 50, MANGO = 50, then GRAPE = ?",
+      "options": ["47", "48", "49", "50"],
+      "answer": 2,
+      "explanation": "Each letter's position in alphabet is summed. G=7, R=18, A=1, P=16, E=5. Sum = 7+18+1+16+5 = 47. Wait — APPLE: A=1,P=16,P=16,L=12,E=5 = 50 ✓. GRAPE = 49.",
+      "tag": "Coding"
+    },
+    {
+      "id": 11,
+      "question": "A train 150m long passes a pole in 15 seconds. What is the speed?",
+      "options": ["8 m/s", "9 m/s", "10 m/s", "12 m/s"],
+      "answer": 2,
+      "explanation": "Speed = Distance / Time = 150 / 15 = 10 m/s.",
+      "tag": "Speed & Distance"
+    },
+    {
+      "id": 12,
+      "question": "Which entry has a DUPLICATE patent number? A: US-001 / B: US-002 / C: US-003 / D: US-001",
+      "options": ["Entry A", "Entry B", "Entry C", "Entry D"],
+      "answer": 3,
+      "explanation": "US-001 appears in both Entry A and Entry D — that is a duplicate/data entry error. Always check for duplicate records in IP databases.",
+      "tag": "Attention to Detail"
+    },
+    {
+      "id": 13,
+      "question": "What is 15% of 240?",
+      "options": ["34", "36", "38", "40"],
+      "answer": 1,
+      "explanation": "15% of 240 = (15 × 240) / 100 = 3600 / 100 = 36.",
+      "tag": "Percentage"
+    },
+    {
+      "id": 14,
+      "question": "Pointing to a man, a woman says 'His mother is the only daughter of my mother.' How is the woman related to the man?",
+      "options": ["Grandmother", "Mother", "Sister", "Aunt"],
+      "answer": 1,
+      "explanation": "'Only daughter of my mother' = the woman herself. So the man's mother = the woman. She is his Mother.",
+      "tag": "Blood Relations"
+    },
+    {
+      "id": 15,
+      "question": "Find the odd one out: 36, 49, 64, 75, 81",
+      "options": ["36", "49", "75", "81"],
+      "answer": 2,
+      "explanation": "36=6², 49=7², 64=8², 81=9² are all perfect squares. 75 is NOT a perfect square — it is the odd one out.",
+      "tag": "Number Series"
+    }
+  ],
+  "english": [
+    {
+      "id": 1,
+      "question": "Choose the grammatically correct sentence:",
+      "options": ["She don't know the answer.", "She doesn't knows the answer.", "She doesn't know the answer.", "She not know the answer."],
+      "answer": 2,
+      "explanation": "With He/She/It in negative → use 'doesn't + base verb'. Never add 's' after doesn't. 'She doesn't know' ✓",
+      "tag": "Grammar"
+    },
+    {
+      "id": 2,
+      "question": "Choose the word closest in meaning to 'EXPEDITE':",
+      "options": ["Delay", "Accelerate", "Examine", "Reject"],
+      "answer": 1,
+      "explanation": "Expedite = to speed up or accelerate a process. Common in professional emails: 'Please expedite the renewal.'",
+      "tag": "Vocabulary"
+    },
+    {
+      "id": 3,
+      "question": "'The renewal fee must be paid ______ the deadline to avoid lapsing.'",
+      "options": ["after", "before", "since", "until"],
+      "answer": 1,
+      "explanation": "To 'avoid lapsing', payment must happen BEFORE the deadline. Read full sentence meaning first, then choose preposition.",
+      "tag": "Fill in the Blank"
+    },
+    {
+      "id": 4,
+      "question": "Which is the most professional email opening?",
+      "options": ["Hey, I wanted to ask about my patent...", "Dear Sir/Madam, I am writing to enquire about Patent No. XYZ.", "Hi, Can you check my patent? Thanks.", "To Whom, I need patent information."],
+      "answer": 1,
+      "explanation": "Professional = formal greeting + clear purpose + specific reference. 'Dear Sir/Madam, I am writing to enquire about Patent No. XYZ.' ✓",
+      "tag": "Email Writing"
+    },
+    {
+      "id": 5,
+      "question": "Opposite of 'LAPSE' (as used in patent context):",
+      "options": ["Expire", "Maintain", "Abandon", "Terminate"],
+      "answer": 1,
+      "explanation": "Lapse = let something expire through inaction. Maintain = keep active and valid. 'Maintain a patent' means pay renewal fees on time.",
+      "tag": "Vocabulary"
+    },
+    {
+      "id": 6,
+      "question": "Passage: 'A patent grants exclusive rights for 20 years from filing. After expiry, the invention enters public domain.' — What happens after 20 years?",
+      "options": ["It is renewed automatically", "It becomes confidential", "It enters the public domain", "Owner gets more rights"],
+      "answer": 2,
+      "explanation": "The passage directly states: 'After expiry, the invention enters the public domain.' Always find the answer inside the passage.",
+      "tag": "Reading"
+    },
+    {
+      "id": 7,
+      "question": "Correct the sentence: 'Please insure that all renewal deadlines are meeting on time.'",
+      "options": ["Please insure that all renewal deadlines are met on time.", "Please ensure that all renewal deadlines are met on time.", "Please ensure that all renewal deadlines are meeting on time.", "Please insure that all renewal deadlines were met on time."],
+      "answer": 1,
+      "explanation": "Two errors: 1) insure → ensure (ensure = make certain, insure = buy insurance). 2) are meeting → are met (passive voice needed).",
+      "tag": "Sentence Correction"
+    },
+    {
+      "id": 8,
+      "question": "'The report will be submitted ______ Friday ______ 5 PM.'",
+      "options": ["on / at", "in / on", "at / in", "by / on"],
+      "answer": 0,
+      "explanation": "ON + day (on Friday). AT + time (at 5 PM). Memory trick: on-Day, at-Time, in-Month/Year.",
+      "tag": "Prepositions"
+    },
+    {
+      "id": 9,
+      "question": "One word for: 'A document granting exclusive rights to an inventor for their invention'",
+      "options": ["Trademark", "Copyright", "Patent", "License"],
+      "answer": 2,
+      "explanation": "Patent = exclusive rights for an invention. Trademark = brand names/logos. Copyright = creative works. License = permission to use someone's IP.",
+      "tag": "Vocabulary"
+    },
+    {
+      "id": 10,
+      "question": "Find the error: 'Each of the employees are responsible for their own tasks.'",
+      "options": ["Each of the employees", "are responsible", "for their own", "No error"],
+      "answer": 1,
+      "explanation": "'Each' is singular → verb should be 'is'. Correct: 'Each of the employees IS responsible for their own tasks.'",
+      "tag": "Error Spotting"
+    },
+    {
+      "id": 11,
+      "question": "Choose the correct passive voice: 'The manager submitted the report.'",
+      "options": ["The report was submitted by the manager.", "The report is submitted by the manager.", "The report submitted by the manager.", "The report has submitted by the manager."],
+      "answer": 0,
+      "explanation": "Passive voice = Object + was/were + past participle + by + subject. 'The report was submitted by the manager.' ✓",
+      "tag": "Grammar"
+    },
+    {
+      "id": 12,
+      "question": "Synonym of 'MANDATORY':",
+      "options": ["Optional", "Compulsory", "Flexible", "Voluntary"],
+      "answer": 1,
+      "explanation": "Mandatory = Compulsory = required, not optional. Used in professional context: 'Renewal is mandatory before the deadline.'",
+      "tag": "Vocabulary"
+    },
+    {
+      "id": 13,
+      "question": "'Neither the manager nor the employees ______ present.' Choose the correct verb:",
+      "options": ["was", "were", "is", "are"],
+      "answer": 1,
+      "explanation": "With 'neither...nor', the verb agrees with the subject closest to it. 'employees' is plural → 'were'. Rule: verb matches the nearer subject.",
+      "tag": "Grammar"
+    },
+    {
+      "id": 14,
+      "question": "Which sentence uses the apostrophe correctly?",
+      "options": ["The patent's are expiring soon.", "The patents' renewal fees are due.", "The patent's renewal fee's are due.", "The patents renewal fees' are due."],
+      "answer": 1,
+      "explanation": "'patents'' = plural possessive (multiple patents own the fees). 'The patents' renewal fees are due.' ✓",
+      "tag": "Grammar"
+    },
+    {
+      "id": 15,
+      "question": "Choose the correct word: 'The new policy will ______ the old one from next month.'",
+      "options": ["supersede", "supercede", "superceed", "supercede"],
+      "answer": 0,
+      "explanation": "'Supersede' is the correct spelling — it means to replace or take the place of something. Common misspelling: 'supercede' (wrong).",
+      "tag": "Spelling"
+    }
+  ]
+}
